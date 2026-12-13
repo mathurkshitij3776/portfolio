@@ -12,7 +12,7 @@
      'freelance'  Clients / freelance  (orange)
      'fullstack'  Full Stack Developer (violet)
    ------------------------------------------------------------ */
-const FOCUS = 'ba';
+const FOCUS = 'ai';
 
 
 /* ------------------------------------------------------------
