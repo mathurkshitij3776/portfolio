@@ -13,9 +13,43 @@ const navPill = document.getElementById('navPill');
 document.getElementById('menuBtn').addEventListener('click', () => navPill.classList.toggle('open'));
 navPill.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navPill.classList.remove('open')));
 
-// ---------- Typewriter roles ----------
-const roles = ['AI Engineer', 'Agentic AI Builder', 'Business Analyst', 'Data Analytics', 'Product & Strategy', 'Workflow Automation'];
-const roleEl = document.getElementById('roleText');
+// ---------- Role profile (choose it with FOCUS in config.js) ----------
+const profile = (typeof PROFILES !== 'undefined' && typeof FOCUS !== 'undefined' && PROFILES[FOCUS]) || null;
+
+// Show only the listed items, in the listed order. Items not listed are hidden.
+function arrange(boxSelector, itemSelector, keys) {
+  const box = document.querySelector(boxSelector);
+  if (!box || !Array.isArray(keys)) return null;
+  const items = [...box.querySelectorAll(itemSelector)];
+  items.forEach(el => { el.hidden = !keys.includes(el.dataset.key); });
+  const shown = keys.map(k => items.find(i => i.dataset.key === k)).filter(Boolean);
+  shown.forEach(el => box.append(el));
+  return shown;   // in the new order
+}
+
+if (profile) {
+  if (profile.title) document.title = profile.title;
+  const fill = (id, html) => { const el = document.getElementById(id); if (el && html) el.innerHTML = html; };
+  fill('availText', profile.banner);
+  fill('heroSub', profile.intro);
+  fill('roleLead', profile.lead);
+
+  const cta = document.getElementById('heroCta');
+  if (cta && profile.button) { cta.textContent = profile.button.text; cta.href = profile.button.link; }
+
+  arrange('.stats', '.stat', profile.stats);
+  const projects = arrange('.proj-grid', '.proj', profile.projects);
+  if (projects) projects.forEach((el, i) => el.classList.toggle('big', i === 0));   // first project gets the wide card
+  arrange('.tool-grid', '.tool-card', profile.toolkit);
+  const hireCards = arrange('.hire-grid', '.hire-card', profile.hire);
+  if (hireCards) document.querySelector('.hire-grid').dataset.cards = hireCards.length;
+}
+
+// ---------- Typewriter roles (words come from the profile in config.js) ----------
+const roles = profile && profile.roles && profile.roles.length ? profile.roles
+  : (typeof ROLES !== 'undefined' && ROLES.length ? ROLES : ['AI agents']);
+const roleEl = document.getElementById('roleText') || document.createElement('span');   // never breaks the page
+roleEl.textContent = roles[0];
 let r = 0, c = roles[0].length, deleting = true;
 function typeLoop() {
   const word = roles[r];
@@ -26,7 +60,8 @@ function typeLoop() {
   c += deleting ? -1 : 1;
   setTimeout(typeLoop, delay);
 }
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(typeLoop, 1800);
+// Only animate when there is more than one role and the visitor allows motion
+if (roles.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(typeLoop, 1800);
 
 // ---------- Experience filter ----------
 const tabs = document.querySelectorAll('.tab');
@@ -95,16 +130,54 @@ document.getElementById('copyEmail').addEventListener('click', async e => {
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// ---------- Resume picker ----------
+// ---------- Resumes (the list lives in config.js) ----------
+const allResumes = typeof RESUMES === 'undefined' ? [] : RESUMES;
+// The profile can list which resumes to show. Commented-out resumes never show.
+const resumeList = profile && Array.isArray(profile.resumes)
+  ? profile.resumes.map(id => allResumes.find(r => r.id === id)).filter(Boolean)
+  : allResumes;
+function make(tag, props, ...kids) {
+  const el = Object.assign(document.createElement(tag), props);
+  el.append(...kids);
+  return el;
+}
+const newTab = { target: '_blank', rel: 'noopener' };
+
+resumeList.forEach(r => {
+  const name = () => make('b', { textContent: r.title });
+  const note = () => make('small', { textContent: r.note });
+
+  const dl = make('a', { href: r.file, className: 'dl', textContent: 'PDF ↓', ...newTab });
+  dl.setAttribute('aria-label', `Open ${r.title} resume`);
+  document.getElementById('resumeTracks').append(make('li', {}, make('div', {}, name(), note()), dl));
+
+  const ico = make('span', { className: 'rd-ico', textContent: r.icon });
+  ico.style.setProperty('--c', r.color);
+  document.getElementById('resumeItems').append(
+    make('a', { href: r.file, className: 'rd-item', ...newTab }, ico,
+      make('span', {}, name(), note()), make('span', { className: 'rd-arrow', textContent: '↓' })));
+});
+
+const many = resumeList.length > 1;
+document.getElementById('resumeIntro').textContent = !resumeList.length
+  ? 'Open to full-time roles.'
+  : many ? 'Open to full-time roles. Pick the resume that fits the position:' : 'Open to full-time roles. Here is my resume:';
+document.getElementById('resumeTitle').textContent = many ? 'Pick a resume' : 'My resume';
+document.getElementById('resumeCount').textContent = many ? `${resumeList.length} versions, one for each type of role.` : '';
+
 const resumeDialog = document.getElementById('resumeDialog');
-document.querySelectorAll('[data-open-resume]').forEach(b => b.addEventListener('click', () => {
-  navPill.classList.remove('open');
-  if (typeof resumeDialog.showModal === 'function') {
+document.querySelectorAll('[data-open-resume]').forEach(b => {
+  b.hidden = !resumeList.length;                 // no resumes: hide the Resume buttons
+  b.addEventListener('click', () => {
+    navPill.classList.remove('open');
+    if (!many || typeof resumeDialog.showModal !== 'function') {
+      window.open(resumeList[0].file, '_blank', 'noopener');   // one resume: open it directly
+      return;
+    }
     resumeDialog.showModal();
-    document.body.style.overflow = 'hidden';   // stop the page scrolling behind the pop-up
-  }
-  else window.open('resumes/kshitij-mathur-ai-engineer.pdf', '_blank');
-}));
+    document.body.style.overflow = 'hidden';     // stop the page scrolling behind the pop-up
+  });
+});
 resumeDialog.querySelector('[data-close]').addEventListener('click', () => resumeDialog.close());
 resumeDialog.addEventListener('click', e => {
   // close when clicking the dimmed area outside the box
@@ -138,6 +211,8 @@ function setType(type) {
   msgField.placeholder = TYPE_INFO[type].ph;
 }
 form.querySelectorAll('input[name="type"]').forEach(r => r.addEventListener('change', () => setType(r.value)));
+const defaultType = profile && TYPE_INFO[profile.form] ? profile.form : 'job';
+setType(defaultType);
 
 // "Discuss a role" / "Start a project" / "Discuss my business" buttons
 document.querySelectorAll('[data-enquiry]').forEach(btn => btn.addEventListener('click', () => {
@@ -215,7 +290,7 @@ form.addEventListener('submit', async e => {
     const out = await res.json();
     if (!res.ok || !out.success) throw new Error(out.message || 'Send failed');
     form.reset();
-    setType('job');
+    setType(defaultType);
     formStatus.textContent = `✓ Thanks ${m.data.name.split(' ')[0]}! Your message reached my inbox. I'll get back to you soon.`;
     formStatus.classList.add('ok');
   } catch (err) {
@@ -236,3 +311,18 @@ form.querySelectorAll('input, textarea').forEach(el => el.addEventListener('inpu
 const mobileBar = document.getElementById('mobileBar');
 new IntersectionObserver(([e]) => mobileBar.classList.toggle('hidden', e.isIntersecting), { threshold: 0.15 })
   .observe(document.getElementById('contact'));
+
+// ---------- Project links and screenshots (set in config.js) ----------
+const projectInfo = typeof PROJECTS === 'undefined' ? {} : PROJECTS;
+document.querySelectorAll('[data-project]').forEach(box => {
+  const p = projectInfo[box.dataset.project] || {};
+  if (p.demo) box.append(make('a', { href: p.demo, className: 'btn-soft btn-sm', textContent: 'Live demo ↗', ...newTab }));
+  if (p.code) box.append(make('a', { href: p.code, className: 'btn-soft btn-sm', textContent: 'Code ↗', ...newTab }));
+  const visual = box.closest('.proj') && box.closest('.proj').querySelector('.proj-visual');
+  if (p.image && visual) {
+    const title = box.closest('.proj').querySelector('h3').textContent;
+    visual.replaceChildren(make('img', { src: p.image, alt: `${title} screenshot`, className: 'proj-shot', loading: 'lazy' }));
+  }
+});
+
+window.siteReady = true;   // tells the page the script finished without errors

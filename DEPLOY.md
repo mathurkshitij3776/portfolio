@@ -8,16 +8,23 @@ Copy only these (keep the same structure):
 port/
 ├── index.html
 ├── styles.css
+├── config.js            (edit this: role FOCUS, resumes, links, screenshots)
+├── preview.png
 ├── script.js
 ├── vercel.json
 ├── .vercelignore        (hidden file: starts with a dot)
-└── resumes/
-    ├── kshitij-mathur-ai-engineer.pdf
-    ├── kshitij-mathur-ai-business-analyst.pdf
-    └── kshitij-mathur-business-analyst-product.pdf
+├── resumes/
+│   ├── kshitij-mathur-ai-engineer.pdf
+│   ├── kshitij-mathur-ai-business-analyst.pdf
+│   └── kshitij-mathur-business-analyst-product.pdf
+└── resumes-new/         (LaTeX sources; not uploaded to the site)
 ```
 
-You do NOT need: `.playwright-mcp/`, the original `Resume_*.pdf` files, or this `DEPLOY.md`.
+All of these are inside `portfolio.zip`. Unzip it and you have the whole folder.
+
+You do NOT need: `.playwright-mcp/`, the original `Resume_*.pdf` files, `portfolio-original-2026-11-27.zip`, or this `DEPLOY.md`.
+
+Before uploading, set `FOCUS` in `config.js` to the role visitors should see first.
 
 Preview: double-click `index.html` and it opens in the browser. There is no build step and nothing to install.
 

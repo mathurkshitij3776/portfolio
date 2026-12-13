@@ -1,0 +1,127 @@
+\documentclass[10pt,a4paper]{article}
+
+% ---------- Packages ----------
+\usepackage[a4paper,margin=0.46in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+% ---------- Make the text easy for an ATS to read ----------
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hyphenpenalty=10000      % never split a word across two lines
+\exhyphenpenalty=10000
+\raggedright              % normal gaps between words
+
+% ---------- Page and typography ----------
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+\urlstyle{same}
+\definecolor{heading}{HTML}{C00000}
+\titleformat{\section}{\large\bfseries\color{heading}}{}{0pt}{}[\vspace{-3pt}\titlerule]
+\titlespacing*{\section}{0pt}{5pt}{3pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=0.5pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+
+% ===== EDIT THESE TWO LINES IF NEEDED =====
+\newcommand{\portfolio}{kshitij-mathur.vercel.app}
+\newcommand{\iitm}{Coursework in BS, Programming and Data Science (Online)}
+% ==========================================
+
+% ---------- Reusable commands ----------
+\newcommand{\resumeSubheading}[4]{%
+  \begin{tabularx}{\textwidth}{@{}X r@{}}
+    \textbf{#1} & \textbf{#2}\\
+    \textit{#3} & \textit{#4}
+  \end{tabularx}\vspace{-3pt}
+}
+\newcommand{\projectHeading}[2]{%
+  \begin{tabularx}{\textwidth}{@{}X r@{}}
+    \textbf{#1} & \textit{#2}
+  \end{tabularx}\vspace{-4pt}
+}
+\newcommand{\skillrow}[2]{{\small\textbf{#1:} #2\par}}
+\newcommand{\resumehead}[1]{%
+\begin{center}
+    {\LARGE \textbf{KSHITIJ MATHUR}}\\[2pt]
+    {\normalsize\textbf{#1}}\\[4pt]
+    \small
+    Jaipur, Rajasthan \;|\; +91 8209779608 \;|\; \href{mailto:mathurkshitij3776@gmail.com}{mathurkshitij3776@gmail.com}\\[2pt]
+    LinkedIn: \href{https://www.linkedin.com/in/kshitij-mathur-0365561a2/}{https://www.linkedin.com/in/kshitij-mathur-0365561a2/}\\[1pt]
+    GitHub: \href{https://github.com/kshitijmathur3776}{https://github.com/kshitijmathur3776}\\[1pt]
+    Portfolio: \href{https://\portfolio}{https://\portfolio}
+\end{center}}
+\newcommand{\education}{%
+\section{Education}
+\resumeSubheading
+  {Jaipur Engineering College and Research Centre}{2021 -- 2025}
+  {B.Tech, Computer Science and Engineering \;|\; CGPA: 6.84/10}{Jaipur, India}
+
+\vspace{2pt}
+\resumeSubheading
+  {Indian Institute of Technology Madras}{2024 -- 2026}
+  {\iitm{}}{India}
+}
+
+\hypersetup{pdftitle={Kshitij Mathur - Computer Vision Engineer Resume},pdfauthor={Kshitij Mathur}}
+\begin{document}
+
+\resumehead{COMPUTER VISION ENGINEER \;|\; AI ENGINEER \;|\; APPLIED MACHINE LEARNING}
+
+\section{Professional Summary}
+AI Engineer with 1+ year of experience developing and deploying Python based AI applications, OCR pipelines, and machine learning solutions. Experienced in integrating vision capable models, processing unstructured data, and evaluating model outputs. Seeking a Computer Vision Engineer role.
+
+\section{Professional Experience}
+\resumeSubheading
+  {Biz4Group LLC}{Feb 2026 -- Present}
+  {AI Engineer / AI Research Analyst}{Jaipur, India}
+\begin{itemize}
+    \item Developed AI driven application features using Python, FastAPI, LangGraph, and cloud based language and vision models.
+    \item Built an image and document understanding workflow using AWS Textract, OCR, and vision capable language models to extract and interpret information from financial documents.
+    \item Developed a financial reporting chatbot using LangGraph and Claude on AWS Bedrock, integrating seven validated tools and human confirmation for sensitive actions.
+    \item Led development of Draftora AI, a proposal generation platform using retrieval augmented generation and multiple language models, reducing proposal creation time from 4--5 hours to under 5 minutes.
+    \item Built automated testing with pytest and Jest for Draftora; worked on Docker setup, CI/CD with GitHub Actions, and monitoring with Sentry, Prometheus, and OpenTelemetry.
+\end{itemize}
+
+\vspace{2pt}
+\resumeSubheading
+  {Creatikai}{Sep 2025 -- Dec 2025}
+  {AI Automation Engineer}{Jaipur, India}
+\begin{itemize}
+    \item Developed a Python based document extraction pipeline using Qwen VL to process offline real estate documents and convert unstructured visual information into structured data.
+    \item Built automated outreach workflows that saved approximately six hours of daily manual effort and INR 50,000 per month.
+    \item Implemented an AI voice agent workflow using Vapi that reduced manual call handling by approximately 80\%.
+\end{itemize}
+
+\section{Technical Skills}
+\skillrow{Programming}{Python, SQL, JavaScript}
+\skillrow{Machine Learning}{Supervised Learning, Classification, Regression, Model Evaluation, Feature Engineering}
+\skillrow{Deep Learning}{TensorFlow, Keras, PyTorch, Hugging Face Transformers, CNN Fundamentals}
+\skillrow{Computer Vision}{OCR, Image Understanding, Image Preprocessing, Vision Language Models, Image Data Processing}
+\skillrow{Vision and AI Tools}{Qwen VL, AWS Textract, Tesseract, Docling, OpenCV Fundamentals}
+\skillrow{Deployment}{FastAPI, Flask, REST APIs, AWS Bedrock, AWS S3, AWS RDS, Docker, CI/CD}
+\skillrow{Data and Tools}{Pandas, NumPy, MongoDB, Redis, Git, GitHub, Playwright, Testing, Monitoring}
+
+\section{Projects}
+\projectHeading{Customer Feedback Intelligence System}{Deep Learning / NLP}
+\begin{itemize}
+    \item Built a customer feedback classification system using TensorFlow, Keras, PyTorch, and Hugging Face Transformers.
+    \item Developed and compared LSTM and BiLSTM models with a fine tuned DistilBERT model for sentiment and topic classification.
+    \item Evaluated model performance using precision, recall, F1 score, and inference latency.
+    \item Integrated the trained models with a FastAPI inference service and an interactive dashboard.
+\end{itemize}
+
+\projectHeading{Cinema Audience Demand Forecasting}{Machine Learning / Kaggle Competition}
+\begin{itemize}
+    \item Developed an XGBoost based forecasting model using historical attendance data, lag features, and rolling averages to capture weekly demand patterns.
+    \item Achieved an RMSE of 0.344, a 56\% improvement over the baseline.
+\end{itemize}
+
+\education
+\end{document}

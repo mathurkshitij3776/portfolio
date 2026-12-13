@@ -1,0 +1,123 @@
+\documentclass[10pt,a4paper]{article}
+
+% ---------- Packages ----------
+\usepackage[a4paper,margin=0.46in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+% ---------- Make the text easy for an ATS to read ----------
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hyphenpenalty=10000      % never split a word across two lines
+\exhyphenpenalty=10000
+\raggedright              % normal gaps between words
+
+% ---------- Page and typography ----------
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+\urlstyle{same}
+\definecolor{heading}{HTML}{C00000}
+\titleformat{\section}{\large\bfseries\color{heading}}{}{0pt}{}[\vspace{-3pt}\titlerule]
+\titlespacing*{\section}{0pt}{5pt}{3pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=0.5pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+
+% ===== EDIT THESE TWO LINES IF NEEDED =====
+\newcommand{\portfolio}{kshitij-mathur.vercel.app}
+\newcommand{\iitm}{Coursework in BS, Programming and Data Science (Online)}
+% ==========================================
+
+% ---------- Reusable commands ----------
+\newcommand{\resumeSubheading}[4]{%
+  \begin{tabularx}{\textwidth}{@{}X r@{}}
+    \textbf{#1} & \textbf{#2}\\
+    \textit{#3} & \textit{#4}
+  \end{tabularx}\vspace{-3pt}
+}
+\newcommand{\projectHeading}[2]{%
+  \begin{tabularx}{\textwidth}{@{}X r@{}}
+    \textbf{#1} & \textit{#2}
+  \end{tabularx}\vspace{-4pt}
+}
+\newcommand{\skillrow}[2]{{\small\textbf{#1:} #2\par}}
+\newcommand{\resumehead}[1]{%
+\begin{center}
+    {\LARGE \textbf{KSHITIJ MATHUR}}\\[2pt]
+    {\normalsize\textbf{#1}}\\[4pt]
+    \small
+    Jaipur, Rajasthan \;|\; +91 8209779608 \;|\; \href{mailto:mathurkshitij3776@gmail.com}{mathurkshitij3776@gmail.com}\\[2pt]
+    LinkedIn: \href{https://www.linkedin.com/in/kshitij-mathur-0365561a2/}{https://www.linkedin.com/in/kshitij-mathur-0365561a2/}\\[1pt]
+    GitHub: \href{https://github.com/kshitijmathur3776}{https://github.com/kshitijmathur3776}\\[1pt]
+    Portfolio: \href{https://\portfolio}{https://\portfolio}
+\end{center}}
+\newcommand{\education}{%
+\section{Education}
+\resumeSubheading
+  {Jaipur Engineering College and Research Centre}{2021 -- 2025}
+  {B.Tech, Computer Science and Engineering \;|\; CGPA: 6.84/10}{Jaipur, India}
+
+\vspace{2pt}
+\resumeSubheading
+  {Indian Institute of Technology Madras}{2024 -- 2026}
+  {\iitm{}}{India}
+}
+
+\hypersetup{pdftitle={Kshitij Mathur - AI Engineer and Business Analyst Resume},pdfauthor={Kshitij Mathur}}
+\begin{document}
+\resumehead{AI ENGINEER | BUSINESS ANALYST | AGENTIC AI}
+
+\section{Professional Summary}
+AI Engineer with 1+ year of experience building LLM powered products, agentic workflows, and RAG pipelines, combined with Business Analyst skills in requirements, process improvement, and workflow design. Seeking an AI Engineer or AI Business Analyst role.
+
+\section{Professional Experience}
+\resumeSubheading{Biz4Group LLC}{Feb 2026 -- Present}{AI Engineer / AI Research Analyst}{Jaipur, India}
+\begin{itemize}
+\item Developed an agentic financial reporting application using Python, FastAPI, LangGraph, Claude, and AWS Bedrock, enabling advisors to retrieve client information and generate, edit, and export reports across five report types.
+\item Translated wealth management requirements into seven validated tool-calling actions, state-aware execution logic, and human-in-the-loop confirmations for data retrieval and report workflows.
+\item Built RAG and conversation memory using Amazon Titan embeddings, MongoDB Atlas Vector Search, and Redis, with client/session filters for data isolation.
+\item Led development of Draftora, an AI proposal platform that reduced proposal creation time from 4--5 hours to under 5 minutes, using Next.js, FastAPI, PostgreSQL, LangChain, and Milvus.
+\item Built business requirements (BRD) and functional requirements (FRD) document workflows that break a product into features and sub features for review and approval.
+\item Tested Draftora module by module, recorded issues by severity, and prioritised fixes for the development team.
+\end{itemize}
+
+\vspace{2pt}
+\resumeSubheading{Creatikai}{Sep 2025 -- Dec 2025}{AI Automation Engineer (Business Workflows)}{Jaipur, India}
+\begin{itemize}
+\item Identified repetitive manual work and automated WhatsApp and email outreach, saving approximately six hours daily and around INR 50,000 per month.
+\item Built an inbound voice automation solution using Vapi, reducing manual call-handling effort by approximately 80\%.
+\item Engineered a Python and Qwen-VL document processing pipeline to extract structured real-estate information from offline documents.
+\end{itemize}
+
+\section{Technical and Business Skills}
+\skillrow{Programming / Data}{Python, SQL, Java, JavaScript, TypeScript, C/C++, Pandas, NumPy, Matplotlib, statistics, feature engineering}
+\skillrow{Agentic AI / LLMs}{Generative AI, LangGraph, LangChain, tool/function calling, Claude, GPT, Gemini, RAG, embeddings, vector search, prompt engineering}
+\skillrow{Machine Learning}{Scikit-learn, XGBoost, TensorFlow, Keras, PyTorch, Hugging Face Transformers, LSTM, BiLSTM, \mbox{DistilBERT}, forecasting, model evaluation}
+% CHECK: keep only the Business Analysis words you can explain in an interview
+\skillrow{Business Analysis}{Requirements gathering, stakeholder communication, user stories, Agile, workflow analysis, process improvement}
+\skillrow{Backend / Frontend}{FastAPI, Flask, Next.js, React.js, Vue.js, Node.js, REST API, server-sent events (SSE)}
+\skillrow{Databases / Cloud}{PostgreSQL, SQLite, MongoDB Atlas Vector Search, Milvus / Zilliz Cloud, Redis, AWS Bedrock, S3, RDS, EC2, Amplify, Secrets Manager, Textract}
+\skillrow{Tools / Platforms}{Jira, Excel, Power BI, n8n, Vapi, Qwen-VL, Claude Code, Git, GitHub, Playwright}
+
+\section{Selected Projects}
+\projectHeading{Customer Feedback Intelligence System}{Deep Learning / NLP}
+\begin{itemize}
+\item Built an end-to-end NLP application for customer sentiment and topic classification; compared LSTM/BiLSTM models with a fine-tuned \mbox{DistilBERT} on precision, recall, F1-score, and inference latency.
+\item Deployed model inference through FastAPI with an interactive dashboard for analysing feedback and recurring complaints.
+\end{itemize}
+\projectHeading{Cinema Audience Demand Forecasting}{Data Science / Kaggle Competition}
+\begin{itemize}
+\item Developed a time-series forecasting pipeline using XGBoost with lag variables and rolling averages, achieving RMSE 0.344 and a 56\% improvement over the baseline.
+\end{itemize}
+\projectHeading{Vehicle Parking Management System}{Full-Stack Application}
+\begin{itemize}
+\item Built a parking management application using Flask, Vue.js, and SQLite, with CRUD operations, JWT authentication, role-based access control, user check-ins, and administrator slot allocation.
+\end{itemize}
+\education
+\end{document}

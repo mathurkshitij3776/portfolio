@@ -15,7 +15,13 @@
   <meta property="og:title" content="Kshitij Mathur — AI Engineer" />
   <meta property="og:description" content="I build AI agents, RAG pipelines and automations that turn hours of manual work into minutes. Open to jobs, freelance and business projects." />
   <meta property="og:site_name" content="Kshitij Mathur" />
-  <meta name="twitter:card" content="summary" />
+  <!-- If your live link is different, change the address on the next two lines -->
+  <meta property="og:image" content="https://kshitij-mathur.vercel.app/preview.png" />
+  <meta name="twitter:image" content="https://kshitij-mathur.vercel.app/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Kshitij Mathur, AI Engineer" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Kshitij Mathur — AI Engineer" />
   <meta name="twitter:description" content="AI agents, RAG pipelines and automation. Open to jobs, freelance and business projects." />
 
@@ -33,15 +39,23 @@
       { "@type": "CollegeOrUniversity", "name": "Jaipur Engineering College and Research Centre" }
     ],
     "knowsAbout": ["Agentic AI", "Large Language Models", "RAG", "LangGraph", "Machine Learning", "AI Automation"],
-    "sameAs": ["https://www.linkedin.com/in/kshitij-mathur-0365561a2/", "https://github.com/mathurkshitij3776?tab=repositories"]
+    "sameAs": ["https://www.linkedin.com/in/kshitij-mathur-0365561a2/", "https://github.com/kshitijmathur3776"]
   }
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d0f17'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='36' fill='%23fff'%3EK%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <!-- After editing styles.css, config.js or script.js, raise ?v= by 1 so visitors get the new file -->
+  <link rel="stylesheet" href="styles.css?v=9" />
+  <!-- Settings (resumes, role profiles, links). Loaded first so the colour is right from the start -->
+  <script src="config.js?v=9"></script>
   <script>
+    // Colour theme of the chosen role profile (FOCUS in config.js)
+    try { var focusProfile = PROFILES[FOCUS]; if (focusProfile && focusProfile.color) document.documentElement.dataset.accent = focusProfile.color; } catch (e) {}
+    // Animations only hide content while the script works. If it fails, everything is shown.
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.siteReady) document.documentElement.classList.remove('js'); }, 3000);
     try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
 </head>
@@ -84,24 +98,23 @@
     <section class="hero" id="home">
       <a href="#hire" class="avail reveal">
         <span class="status-dot"></span>
-        <span>Open to <b>full-time roles</b>, <b>freelance</b> &amp; <b>business projects</b></span>
+        <span id="availText">Open to <b>full-time roles</b>, <b>freelance</b> &amp; <b>business projects</b></span>
       </a>
       <p class="greet reveal"><span class="wave">👋</span> Namaste, from Jaipur</p>
-      <h1 class="hero-title reveal">I'm Kshitij</h1>
+      <h1 class="hero-title reveal">Kshitij Mathur</h1>
 
-      <div class="role-row reveal" aria-live="polite">
-        <span class="role-bubble b-blue">🤖</span>
-        <span class="role-pill"><span id="roleText">AI Engineer</span><span class="caret"></span></span>
-        <span class="role-bubble b-violet">✦</span>
+      <div class="role-row reveal">
+        <!-- These words come from the role profile in config.js -->
+        <span class="role-pill"><span class="role-lead" id="roleLead">I build</span>&nbsp;<span id="roleText">AI agents</span><span class="caret"></span></span>
       </div>
 
-      <p class="hero-sub reveal">
-        I build <strong>LLM-powered products</strong>, agentic workflows and RAG pipelines
-        that turn hours of manual work into <strong>minutes</strong>.
+      <p class="hero-sub reveal" id="heroSub">
+        AI Engineer turning hours of manual work into <strong>minutes</strong>
+        with <strong>LLM-powered products</strong>, agentic workflows and RAG pipelines.
       </p>
 
       <div class="hero-cta reveal">
-        <a href="#hire" class="btn-dark">Let's work together →</a>
+        <a href="#hire" class="btn-dark" id="heroCta">Let's work together →</a>
         <a href="https://wa.me/918209779608?text=Hi%20Kshitij%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." class="btn-wa" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.5c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.6.9 1-3.5-.2-.4A9.4 9.4 0 0 1 2.6 12C2.6 6.8 6.8 2.6 12 2.6S21.4 6.8 21.4 12 17.2 21.5 12 21.5zM12 .8C5.8.8.8 5.8.8 12c0 2 .5 3.9 1.5 5.6L.7 23.3l5.9-1.5c1.6.9 3.5 1.4 5.4 1.4 6.2 0 11.2-5 11.2-11.2S18.2.8 12 .8z"/></svg>
           WhatsApp
@@ -131,10 +144,10 @@
 
     <!-- ============ STATS ============ -->
     <section class="stats">
-      <div class="stat reveal"><b data-count="5" data-prefix="&lt;" data-suffix=" min">&lt;5 min</b><span>proposals with Draftora, down from 4–5 hours</span></div>
-      <div class="stat reveal"><b data-count="80" data-suffix="%">80%</b><span>less manual call handling with a voice agent</span></div>
-      <div class="stat reveal"><b data-count="50" data-prefix="₹" data-suffix="K">₹50K</b><span>saved every month through outreach automation</span></div>
-      <div class="stat reveal"><b data-count="56" data-suffix="%">56%</b><span>better than baseline in a Kaggle forecasting challenge</span></div>
+      <div class="stat reveal" data-key="proposal"><b data-count="5" data-prefix="&lt;" data-suffix=" min">&lt;5 min</b><span>proposals with Draftora, down from 4–5 hours</span></div>
+      <div class="stat reveal" data-key="calls"><b data-count="80" data-suffix="%">80%</b><span>less manual call handling with a voice agent</span></div>
+      <div class="stat reveal" data-key="savings"><b data-count="50" data-prefix="₹" data-suffix="K">₹50K</b><span>saved every month through outreach automation</span></div>
+      <div class="stat reveal" data-key="forecast"><b data-count="56" data-suffix="%">56%</b><span>better than baseline in a Kaggle forecasting challenge</span></div>
     </section>
 
     <!-- ============ EXPERIENCE ============ -->
@@ -214,8 +227,9 @@
           <div class="meta">
             <span>Kaggle</span><span>📊 Time series</span>
           </div>
-          <p>Built an XGBoost forecasting pipeline for daily cinema attendance, with lag features and rolling averages to capture weekly seasonality. It reached an <strong>RMSE of 0.344</strong>, 56% better than the baseline.</p>
+          <p>Cinemas plan staff and shows better when they know how many people will come. This model predicts daily attendance from past visits and weekly patterns, with <strong>56% less error</strong> than the baseline.</p>
           <div class="tags"><span>XGBoost</span><span>Pandas</span><span>Feature Eng.</span></div>
+          <div class="proof-links" data-project="cinema"></div>
         </article>
       </div>
     </section>
@@ -228,56 +242,59 @@
       </div>
 
       <div class="proj-grid">
-        <article class="proj big reveal">
+        <article class="proj big reveal" data-key="finance">
           <div class="proj-visual v1">
+            <span class="demo-label">Demo · made-up data</span>
             <div class="mock-chat">
-              <div class="bubble u">Generate Q3 review for the Sharma family</div>
+              <div class="bubble u">Generate Q3 review for the Sharma family (demo)</div>
               <div class="bubble a"><span class="typing"><i></i><i></i><i></i></span> Pulling holdings · building charts…</div>
-              <div class="bubble a ok">✓ 12-page report ready. Export as PDF?</div>
+              <div class="bubble a ok">✓ 12-page demo report ready. Export as PDF?</div>
             </div>
           </div>
           <div class="proj-body">
             <span class="kicker">Agentic AI · FinTech</span>
             <h3>Financial Report Assistant</h3>
-            <p>A conversational agent that retrieves client data, then writes, edits and exports reports in five formats. It validates figures and asks before taking important actions.</p>
+            <p>Instead of building client reports by hand, wealth advisors just ask in chat. The assistant gathers the client's data and delivers a finished report, in any of five types, ready to edit and export.</p>
             <div class="tags"><span>LangGraph</span><span>Bedrock</span><span>MongoDB Vector</span><span>Redis</span></div>
           </div>
         </article>
 
-        <article class="proj reveal">
+        <article class="proj reveal" data-key="draftora">
           <div class="proj-visual v2">
             <div class="mock-doc"><i></i><i></i><i class="s"></i><i></i><i class="s"></i></div>
-            <span class="badge-time">4h → 5m</span>
+            <span class="badge-time">4–5h → under 5m</span>
           </div>
           <div class="proj-body">
             <span class="kicker">Generative AI · Product</span>
             <h3>Draftora</h3>
-            <p>Generates proposals from client documents and company knowledge, with parallel generation, versioning and approvals.</p>
+            <p>Writing one client proposal used to take 4 to 5 hours. Now teams add the client's documents and get a complete proposal, built from their own past work and ready to edit, in under 5 minutes.</p>
             <div class="tags"><span>RAG</span><span>Next.js</span><span>FastAPI</span></div>
           </div>
         </article>
 
-        <article class="proj reveal">
+        <article class="proj reveal" data-key="feedback">
           <div class="proj-visual v3">
             <div class="bars"><i style="--h:40%"></i><i style="--h:75%"></i><i style="--h:55%"></i><i style="--h:90%"></i><i style="--h:65%"></i></div>
           </div>
           <div class="proj-body">
             <span class="kicker">Deep Learning · NLP</span>
             <h3>Customer Feedback Intelligence</h3>
-            <p>Sentiment and topic classification. Compares LSTM and BiLSTM with fine-tuned DistilBERT, served through FastAPI with a dashboard.</p>
+            <p>Reading customer reviews one by one is slow, and patterns get missed. This tool sorts every review by mood and topic, and a dashboard shows the biggest complaints at a glance.</p>
             <div class="tags"><span>PyTorch</span><span>Transformers</span><span>TensorFlow</span></div>
+            <div class="proof-links" data-project="feedback"></div>
           </div>
         </article>
 
-        <article class="proj reveal">
+        <article class="proj reveal" data-key="parking">
           <div class="proj-visual v4">
             <div class="slots"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i></div>
           </div>
           <div class="proj-body">
             <span class="kicker">Full-Stack</span>
             <h3>Vehicle Parking Management</h3>
-            <p>Flask, Vue.js and SQLite app with JWT auth, role-based access, user check-ins and admin slot allocation.</p>
+            <p>Tracking parking slots by hand leads to double bookings and confusion. This app lets drivers check in online while admins assign slots, with secure logins for each.</p>
             <div class="tags"><span>Flask</span><span>Vue.js</span><span>JWT</span></div>
+            <div class="proof-links" data-project="parking"></div>
           </div>
         </article>
       </div>
@@ -295,23 +312,23 @@
       </div>
 
       <div class="tool-grid">
-        <div class="tool-card reveal"><h4><span>🧠</span> Agentic AI / LLMs</h4>
+        <div class="tool-card reveal" data-key="llm"><h4><span>🧠</span> Agentic AI / LLMs</h4>
           <div class="chips"><span>LangGraph</span><span>LangChain</span><span>Claude</span><span>GPT</span><span>Gemini</span><span>Tool calling</span><span>RAG</span><span>Embeddings</span><span>Prompt engineering</span></div></div>
-        <div class="tool-card reveal"><h4><span>📈</span> ML / Deep Learning</h4>
+        <div class="tool-card reveal" data-key="ml"><h4><span>📈</span> ML / Deep Learning</h4>
           <div class="chips"><span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>Hugging Face</span><span>Scikit-learn</span><span>XGBoost</span><span>DistilBERT</span><span>LSTM</span></div></div>
-        <div class="tool-card reveal"><h4><span>⚙️</span> Backend / Frontend</h4>
+        <div class="tool-card reveal" data-key="web"><h4><span>⚙️</span> Backend / Frontend</h4>
           <div class="chips"><span>FastAPI</span><span>Flask</span><span>Next.js</span><span>React</span><span>Vue.js</span><span>Node.js</span><span>SSE</span></div></div>
-        <div class="tool-card reveal"><h4><span>🗄️</span> Data &amp; Vector Stores</h4>
+        <div class="tool-card reveal" data-key="stores"><h4><span>🗄️</span> Data &amp; Vector Stores</h4>
           <div class="chips"><span>PostgreSQL</span><span>MongoDB Atlas Vector</span><span>Milvus / Zilliz</span><span>Redis</span><span>SQLite</span><span>SQL</span></div></div>
-        <div class="tool-card reveal"><h4><span>☁️</span> Cloud</h4>
+        <div class="tool-card reveal" data-key="cloud"><h4><span>☁️</span> Cloud</h4>
           <div class="chips"><span>AWS Bedrock</span><span>S3</span><span>EC2</span><span>RDS</span><span>Amplify</span><span>Textract</span><span>Secrets Manager</span></div></div>
-        <div class="tool-card reveal"><h4><span>🧰</span> Tools</h4>
+        <div class="tool-card reveal" data-key="tools"><h4><span>🧰</span> Tools</h4>
           <div class="chips"><span>Python</span><span>TypeScript</span><span>n8n</span><span>Vapi</span><span>Qwen-VL</span><span>Claude Code</span><span>Playwright</span><span>GitHub</span></div></div>
-        <div class="tool-card reveal"><h4><span>📋</span> Business Analysis</h4>
+        <div class="tool-card reveal" data-key="ba"><h4><span>📋</span> Business Analysis</h4>
           <div class="chips"><span>Business problem analysis</span><span>Workflow analysis</span><span>Process improvement</span><span>Requirements &amp; business rules</span><span>Solution evaluation</span><span>Reporting</span></div></div>
-        <div class="tool-card reveal"><h4><span>📊</span> Data Analytics</h4>
+        <div class="tool-card reveal" data-key="analytics"><h4><span>📊</span> Data Analytics</h4>
           <div class="chips"><span>SQL</span><span>Excel</span><span>Power BI</span><span>Pandas</span><span>EDA</span><span>Statistical analysis</span><span>Data validation</span><span>Forecasting</span></div></div>
-        <div class="tool-card reveal"><h4><span>🧭</span> Product &amp; Operations</h4>
+        <div class="tool-card reveal" data-key="product"><h4><span>🧭</span> Product &amp; Operations</h4>
           <div class="chips"><span>Product workflow design</span><span>Feature development</span><span>Process automation</span><span>User-centred solutions</span><span>Product delivery</span></div></div>
       </div>
     </section>
@@ -354,7 +371,7 @@
           <span class="edu-dot"></span>
           <h3>Indian Institute of Technology Madras</h3>
           <p>BS, Programming &amp; Data Science (Online)</p>
-          <span class="edu-meta">2024 – 2026 · CGPA 7.88</span>
+          <span class="edu-meta">2024 – 2026</span>
         </div>
         <div class="edu reveal">
           <span class="edu-dot"></span>
@@ -374,25 +391,14 @@
 
       <div class="hire-grid">
         <!-- JOBS -->
-        <article class="hire-card reveal">
+        <article class="hire-card reveal" data-key="jobs">
           <span class="hire-icon" style="--c:var(--blue)">💼</span>
           <span class="kicker">For recruiters &amp; hiring managers</span>
           <h3>Full-time roles</h3>
-          <p>Open to roles in three tracks. Pick the resume that fits the position:</p>
-          <ul class="tracks">
-            <li>
-              <div><b>AI Engineer</b><small>Agentic AI · LLMs · RAG · Data Science</small></div>
-              <a href="resumes/kshitij-mathur-ai-engineer.pdf" target="_blank" rel="noopener" class="dl" aria-label="Download AI Engineer resume">PDF ↓</a>
-            </li>
-            <li>
-              <div><b>AI Engineer + Business Analyst</b><small>AI engineering with business problem-solving</small></div>
-              <a href="resumes/kshitij-mathur-ai-business-analyst.pdf" target="_blank" rel="noopener" class="dl" aria-label="Download AI and Business Analyst resume">PDF ↓</a>
-            </li>
-            <li>
-              <div><b>Business Analyst · Product</b><small>Business analysis · Data analytics · Product &amp; strategy</small></div>
-              <a href="resumes/kshitij-mathur-business-analyst-product.pdf" target="_blank" rel="noopener" class="dl" aria-label="Download Business Analyst and Product resume">PDF ↓</a>
-            </li>
-          </ul>
+          <p id="resumeIntro">Open to full-time roles.</p>
+          <!-- Filled from config.js -->
+          <ul class="tracks" id="resumeTracks"></ul>
+          <noscript><p>Email me for my resume: mathurkshitij3776@gmail.com</p></noscript>
           <div class="hire-actions">
             <button class="btn-dark btn-sm" data-enquiry="job">Discuss a role</button>
             <a href="https://www.linkedin.com/in/kshitij-mathur-0365561a2/" target="_blank" rel="noopener" class="btn-soft btn-sm">LinkedIn ↗</a>
@@ -400,7 +406,7 @@
         </article>
 
         <!-- FREELANCE -->
-        <article class="hire-card reveal">
+        <article class="hire-card reveal" data-key="freelance">
           <span class="hire-icon" style="--c:var(--violet)">🚀</span>
           <span class="kicker">For startups &amp; teams</span>
           <h3>Freelance projects</h3>
@@ -419,7 +425,7 @@
         </article>
 
         <!-- BUSINESS -->
-        <article class="hire-card reveal">
+        <article class="hire-card reveal" data-key="business">
           <span class="hire-icon" style="--c:var(--mint)">🏢</span>
           <span class="kicker">For business owners</span>
           <h3>Business automation</h3>
@@ -430,7 +436,7 @@
             <li>Workflow audits and process improvement</li>
             <li>n8n integrations between the tools you already use</li>
           </ul>
-          <p class="proof">💡 One past client saved <b>~6 hrs/day</b> and <b>₹50K/month</b>.</p>
+          <p class="proof">💡 At Creatikai, where I worked from Sep to Dec 2025, my outreach automation saved <b>~6 hrs/day</b> and <b>₹50K/month</b>.</p>
           <div class="hire-actions">
             <button class="btn-dark btn-sm" data-enquiry="business">Discuss my business</button>
             <a href="tel:+918209779608" class="btn-soft btn-sm">Call ☎</a>
@@ -506,7 +512,7 @@
     <span>Made with curiosity, care &amp; chai.</span>
     <span class="foot-links">
       <a href="https://www.linkedin.com/in/kshitij-mathur-0365561a2/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/mathurkshitij3776?tab=repositories" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/kshitijmathur3776" target="_blank" rel="noopener">GitHub</a>
       <button type="button" data-open-resume>Resumes</button>
     </span>
     <span>© <span id="year"></span> Kshitij Mathur</span>
@@ -518,19 +524,9 @@
       <h3 id="resumeTitle">Pick a resume</h3>
       <button class="rd-close" data-close aria-label="Close">✕</button>
     </div>
-    <p>Three versions, one for each role track.</p>
-    <a class="rd-item" href="resumes/kshitij-mathur-ai-engineer.pdf" target="_blank" rel="noopener">
-      <span class="rd-ico" style="--c:var(--blue)">🤖</span>
-      <span><b>AI Engineer</b><small>Agentic AI · LLMs · RAG · Data Science</small></span><span class="rd-arrow">↓</span>
-    </a>
-    <a class="rd-item" href="resumes/kshitij-mathur-ai-business-analyst.pdf" target="_blank" rel="noopener">
-      <span class="rd-ico" style="--c:var(--violet)">🧩</span>
-      <span><b>AI Engineer + Business Analyst</b><small>AI engineering with business problem-solving</small></span><span class="rd-arrow">↓</span>
-    </a>
-    <a class="rd-item" href="resumes/kshitij-mathur-business-analyst-product.pdf" target="_blank" rel="noopener">
-      <span class="rd-ico" style="--c:var(--mint)">📊</span>
-      <span><b>Business Analyst · Product</b><small>Business analysis · Analytics · Product &amp; strategy</small></span><span class="rd-arrow">↓</span>
-    </a>
+    <p id="resumeCount"></p>
+    <!-- Filled from config.js -->
+    <div id="resumeItems"></div>
   </dialog>
 
   <!-- Mobile quick-contact bar -->
@@ -543,6 +539,6 @@
 
   <div class="toast" id="toast">Email copied ✓</div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>
