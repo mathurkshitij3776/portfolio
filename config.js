@@ -111,7 +111,7 @@ const PROFILES = {
    - Keep the PDF in the "resumes" folder before showing its line.
    ------------------------------------------------------------ */
 const RESUMES = [
-  { id: 'ai-engineer',              icon: '🤖', color: 'var(--blue)',   title: 'AI Engineer',                    note: 'Builds AI agents, RAG chatbots and machine learning models that save hours of work',    file: 'resumes/Kshitij-Mathur-Resume-AI.pdf' },
+  { id: 'ai-engineer',              icon: '🤖', color: 'var(--blue)',   title: 'AI Engineer',                    note: 'Builds AI agents, RAG chatbots and machine learning models that save hours of work',    file: 'resumes/Kshitij-resume.pdf' },
   // { id: 'ai-business-analyst',      icon: '🧩', color: 'var(--violet)', title: 'AI Engineer + Business Analyst', note: 'Turns business problems into working AI products, from requirements to launch',          file: 'resumes/kshitij-mathur-ai-business-analyst.pdf' },
   // { id: 'business-analyst-product', icon: '📊', color: 'var(--mint)',   title: 'Business Analyst · Product',     note: 'Finds where work slows down and fixes it with data, automation and clear requirements', file: 'resumes/kshitij-mathur-business-analyst-product.pdf' },
   // { id: 'genai-engineer',        icon: '⚡', color: 'var(--peach)',  title: 'GenAI Engineer',                 note: 'Builds production Generative AI apps, agents and RAG systems on AWS',                   file: 'resumes/kshitij-mathur-genai-engineer.pdf' },
